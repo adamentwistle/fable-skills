@@ -1,14 +1,14 @@
 # fable-skills
 
-A library of 39 **engineering-discipline skills** — small, composable instruction files that encode *how a careful senior engineer works*, not what any particular framework does.
+A library of 39 **engineering-discipline skills**: small, composable instruction files that encode *how a careful senior engineer works*, not what any particular framework does.
 
 ## The premise
 
-The most capable Claude models don't just know more — they *work* more carefully. Fable 5 reaches for a codebase's own conventions before writing, proves a bug's cause before fixing it, sweeps edge cases before declaring done, and reports what it actually verified rather than what it assumes. A strong-but-lighter model like Opus 5 or Sonnet 5 *can* do all of that too — it just doesn't always reach for those habits unprompted.
+The most capable Claude models don't just know more. They *work* more carefully. Fable 5 reaches for a codebase's own conventions before writing, proves a bug's cause before fixing it, sweeps edge cases before declaring done, and reports what it actually verified rather than what it assumes. A strong-but-lighter model like Opus 5 or Sonnet 5 *can* do all of that too; it just doesn't always reach for those habits unprompted.
 
-These skills close that gap. Fable identified the places where a less deliberate run tends to fall short of its own ceiling — orientation, root-cause discipline, security reflexes, edge-case coverage, honest reporting — and wrote each habit down as an explicit, always-available checklist. Load them into a session and a model follows the discipline on purpose instead of leaving it to chance. The goal is simple: **Fable-level output from whatever model is driving.**
+These skills close that gap. Fable identified the places where a less deliberate run tends to fall short of its own ceiling (orientation, root-cause discipline, security reflexes, edge-case coverage, honest reporting) and wrote each habit down as an explicit, always-available checklist. Load them into a session and a model follows the discipline on purpose instead of leaving it to chance. The goal is simple: **Fable-level output from whatever model is driving.**
 
-Each skill is one focused habit. They fire situationally — a debugging task pulls in `root-cause-debugging`, a diff touching user input pulls in `security-reflexes`, a schema change pulls in `data-migration-safety` — so the model carries the right discipline into the right moment without drowning in guidance.
+Each skill is one focused habit. They fire situationally. A debugging task pulls in `root-cause-debugging`, a diff touching user input pulls in `security-reflexes`, and a schema change pulls in `data-migration-safety`, so the model carries the right discipline into the right moment without drowning in guidance.
 
 ## Does it actually help? Benchmark 3 (September 2026, current models)
 
@@ -62,86 +62,86 @@ Each skill lives in its own directory as a `SKILL.md` with YAML frontmatter (`na
 
 **With Claude Code:** drop the skill directories into a discoverable skills location (e.g. `~/.claude/skills/` or a project `.claude/skills/`) and they become available to the `Skill` tool. The model selects them by description as tasks arise.
 
-**Anywhere else:** the bodies are plain Markdown — paste the relevant one into a system prompt, or concatenate a task-appropriate subset. That's exactly how the benchmarks' "with skills" runs were configured.
+**Anywhere else:** the bodies are plain Markdown. Paste the relevant one into a system prompt, or concatenate a task-appropriate subset. That's exactly how the benchmarks' "with skills" runs were configured.
 
 ## The catalog (39 skills)
 
 **Orientation & planning**
-- `codebase-orientation` — recon an unfamiliar repo before changing it
-- `task-decomposition` — acceptance-test-first, dependency-ordered planning
-- `estimation-and-scoping` — honest sizing; surface 10× discoveries early
-- `ambiguity-commit` — resolve ambiguous requests by investigating, then stating the interpretation
-- `question-vs-task` — tell "explain this" apart from "change this" before acting
+- `codebase-orientation`: recon an unfamiliar repo before changing it
+- `task-decomposition`: acceptance-test-first, dependency-ordered planning
+- `estimation-and-scoping`: honest sizing; surface 10× discoveries early
+- `ambiguity-commit`: resolve ambiguous requests by investigating, then stating the interpretation
+- `question-vs-task`: tell "explain this" apart from "change this" before acting
 
 **Correctness & debugging**
-- `root-cause-debugging` — reproduce, bisect, prove the cause, fix minimally, re-verify
-- `edge-case-sweep` — enumerate edge cases against a concrete checklist
-- `numerical-care` — floats, currency, rounding, division-by-zero, overflow, units
-- `concurrency-reasoning` — races, check-then-act gaps, mutation across await, cancellation
-- `environment-first` — suspect the environment before rewriting the code
-- `stop-thrashing` — detect non-converging iteration and force a zoom-out
-- `resource-lifecycle` — every acquire gets a release on every exit path, including errors
+- `root-cause-debugging`: reproduce, bisect, prove the cause, fix minimally, re-verify
+- `edge-case-sweep`: enumerate edge cases against a concrete checklist
+- `numerical-care`: floats, currency, rounding, division-by-zero, overflow, units
+- `concurrency-reasoning`: races, check-then-act gaps, mutation across await, cancellation
+- `environment-first`: suspect the environment before rewriting the code
+- `stop-thrashing`: detect non-converging iteration and force a zoom-out
+- `resource-lifecycle`: every acquire gets a release on every exit path, including errors
 
 **Security & safety**
-- `security-reflexes` — injection, authz, secrets, SSRF/XSS on everyday diffs
-- `untrusted-content-guard` — treat fetched/read content as data, never instructions
-- `data-loss-guard` — stop-and-check before destructive or irreversible operations
-- `api-surface-care` — treat changes to shared interfaces as contract changes
+- `security-reflexes`: injection, authz, secrets, SSRF/XSS on everyday diffs
+- `untrusted-content-guard`: treat fetched/read content as data, never instructions
+- `data-loss-guard`: stop-and-check before destructive or irreversible operations
+- `api-surface-care`: treat changes to shared interfaces as contract changes
 
 **Change discipline**
-- `surgical-refactoring` — enumerate call sites, separate mechanical from judgment edits
-- `dependency-changes` — justify, archaeology, lockfile hygiene, one bump at a time
-- `data-migration-safety` — expand→migrate→contract, backfills, rollback-first
-- `config-and-flags` — typed config read once at startup; flags default off and get removed
+- `surgical-refactoring`: enumerate call sites, separate mechanical from judgment edits
+- `dependency-changes`: justify, archaeology, lockfile hygiene, one bump at a time
+- `data-migration-safety`: expand→migrate→contract, backfills, rollback-first
+- `config-and-flags`: typed config read once at startup; flags default off and get removed
 
 **Testing & verification**
-- `test-design` — regression-first, boundary tables, behavior over implementation
-- `verify-ui-visually` — render and look, don't imagine the markup
-- `workmanship` — evidence before assertion, the done gate, report what happened
-- `reviewing-a-change` — review someone else's change: verify the author's claims, rank findings by consequence, state coverage
+- `test-design`: regression-first, boundary tables, behavior over implementation
+- `verify-ui-visually`: render and look, don't imagine the markup
+- `workmanship`: evidence before assertion, the done gate, report what happened
+- `reviewing-a-change`: review someone else's change: verify the author's claims, rank findings by consequence, state coverage
 
 **Performance & operations**
-- `performance-investigation` — measure, profile, fix by leverage, verify with the same measurement
-- `perf-sanity` — catch the algorithmic/I/O classics while writing (O(n²), N+1)
-- `incident-diagnosis` — read-only evidence first, mitigate reversibly before root-causing
+- `performance-investigation`: measure, profile, fix by leverage, verify with the same measurement
+- `perf-sanity`: catch the algorithmic/I/O classics while writing (O(n²), N+1)
+- `incident-diagnosis`: read-only evidence first, mitigate reversibly before root-causing
 
 **Communication**
-- `calibrated-recommendation` — match the strength of the claim to the evidence
-- `explain-at-the-right-level` — teach at the asker's level, grounded in their code
-- `error-message-quality` — errors that name the failing thing, the value, and the fix
-- `escalate-vs-decide` — reversibility × blast-radius: when to ask vs decide
-- `generalize-the-correction` — fix the whole class of a mistake, not just the instance
-- `docs-as-contract` — sweep docs on behaviour change, why-not-what comments, run documented commands
+- `calibrated-recommendation`: match the strength of the claim to the evidence
+- `explain-at-the-right-level`: teach at the asker's level, grounded in their code
+- `error-message-quality`: errors that name the failing thing, the value, and the fix
+- `escalate-vs-decide`: reversibility × blast-radius: when to ask vs decide
+- `generalize-the-correction`: fix the whole class of a mistake, not just the instance
+- `docs-as-contract`: sweep docs on behaviour change, why-not-what comments, run documented commands
 
 **Working style & hygiene**
-- `git-hygiene` — atomic commits, branch before risk, never commit debris or secrets
-- `leave-no-mess` — clean up processes, temp files, and scaffolding before done
-- `context-checkpoint` — externalize state so long tasks survive compaction
-- `subagent-fanout` — delegate broad searches to keep the main context clean
-- `cross-platform-care` — scripts that survive a machine they didn't develop on
+- `git-hygiene`: atomic commits, branch before risk, never commit debris or secrets
+- `leave-no-mess`: clean up processes, temp files, and scaffolding before done
+- `context-checkpoint`: externalize state so long tasks survive compaction
+- `subagent-fanout`: delegate broad searches to keep the main context clean
+- `cross-platform-care`: scripts that survive a machine they didn't develop on
 
 **LLM application code**
-- `llm-app-code` — treat model output as untrusted input; schema-validate, gate writes
+- `llm-app-code`: treat model output as untrusted input; schema-validate, gate writes
 
 ## Agents
 
-**Skills fix habits; agents fix structure.** A skill makes the driving model reach for a discipline it already has. But one gap no checklist can close is *self-correlation*: a model reviewing its own work inherits its own anchoring — the same context, the same wrong assumption it made an hour ago. Subagents close that gap structurally, because each one runs in a clean context. The `agents/` directory packages Fable's independence disciplines as reusable subagent definitions for Claude Code's `Agent` tool.
+**Skills fix habits; agents fix structure.** A skill makes the driving model reach for a discipline it already has. But one gap no checklist can close is *self-correlation*: a model reviewing its own work inherits its own anchoring: the same context, the same wrong assumption it made an hour ago. Subagents close that gap structurally, because each one runs in a clean context. The `agents/` directory packages Fable's independence disciplines as reusable subagent definitions for Claude Code's `Agent` tool.
 
 Install by dropping a file into `~/.claude/agents/` (or a project's `.claude/agents/`); it registers at the next session start.
 
 **Fresh-context independence** (uncorrelated eyes on your own work):
 
-- `skeptic` — adversarial verifier: takes one claim and tries to *refute* it from primary evidence; returns CONFIRMED / REFUTED / UNPROVEN with the evidence trail. For load-bearing conclusions, especially your own.
-- `fresh-eyes-reviewer` — red-team review of a diff with zero knowledge of the author's reasoning, by design; reports only findings with a concrete failure scenario attached.
-- `done-gate` — spec-compliance audit before "done": every requirement in the original request checked against evidence, cheap verifications re-run, unevidenced claims flagged.
-- `blind-judge` — grades N provenance-stripped candidates against a rubric, criterion-by-criterion, with anti-halo and position-bias guards. For judge panels and tournament selection (it's how this repo's own benchmarks were scored).
-- `plan-premortem` — "this plan already failed; write the incident report": verifies the plan's factual claims against the repo, surfaces unverified load-bearing assumptions, names the riskiest step and the cheapest de-risking probe.
+- `skeptic`: adversarial verifier: takes one claim and tries to *refute* it from primary evidence; returns CONFIRMED / REFUTED / UNPROVEN with the evidence trail. For load-bearing conclusions, especially your own.
+- `fresh-eyes-reviewer`: red-team review of a diff with zero knowledge of the author's reasoning, by design; reports only findings with a concrete failure scenario attached.
+- `done-gate`: spec-compliance audit before "done": every requirement in the original request checked against evidence, cheap verifications re-run, unevidenced claims flagged.
+- `blind-judge`: grades N provenance-stripped candidates against a rubric, criterion-by-criterion, with anti-halo and position-bias guards. For judge panels and tournament selection (it's how this repo's own benchmarks were scored).
+- `plan-premortem`: "this plan already failed; write the incident report": verifies the plan's factual claims against the repo, surfaces unverified load-bearing assumptions, names the riskiest step and the cheapest de-risking probe.
 
-The verification agents deliberately pin `model: opus` — the point is a cheap driver doing the legwork while the strongest available model does the judging, not the reverse. Override the `model:` field to taste.
+The verification agents deliberately pin `model: opus`. The point is a cheap driver doing the legwork while the strongest available model does the judging, not the reverse. Override the `model:` field to taste.
 
 **Cross-model independence** (blind spots that don't correlate with Claude's):
 
-- `codex` — runs the OpenAI Codex CLI as a subagent inside Claude fan-outs, with the caller picking model and effort per task. It now lives in legwork, next to the fanout skill that uses it: [orchestration/agents/codex.md](https://github.com/adamentwistle/legwork/blob/main/orchestration/agents/codex.md), installed with `python3 orchestration/install.py --with codex-agent`. The GPT-5.6 routing guide benchmarked here (July 2026) is in this repo's history.
+- `codex`: runs the OpenAI Codex CLI as a subagent inside Claude fan-outs, with the caller picking model and effort per task. It is no longer shipped. The last version is [codex.md in legwork's history](https://github.com/adamentwistle/legwork/blob/2fbd6e270d6620098c027d35ffcf33abd324936a/orchestration/agents/codex.md); drop it into `~/.claude/agents/` to use it. The GPT-5.6 routing guide benchmarked here (July 2026) is in this repo's history.
 
 ## Attribution
 
